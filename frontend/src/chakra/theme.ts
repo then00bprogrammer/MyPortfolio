@@ -14,7 +14,8 @@ const config: ThemeConfig = {
 export const theme = extendTheme({
   config,
   fonts: {
-    body: "Open Sans, sans-serif",
+    body: "'Inter', 'Open Sans', sans-serif",
+    heading: "'Space Grotesk', 'Open Sans', sans-serif",
   },
   icons: {
     iconPack: "fa",
@@ -23,6 +24,12 @@ export const theme = extendTheme({
     global: () => ({
       "*": {
         WebkitTapHighlightColor: "rgba(0, 0, 0, 0)",
+      },
+      html: {
+        scrollBehavior: "smooth",
+      },
+      "::selection": {
+        backgroundColor: "rgba(159, 122, 234, 0.35)",
       },
       body: {
         bg: useColorModeValue("white", "black"),
