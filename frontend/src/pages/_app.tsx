@@ -5,10 +5,17 @@ import Layout from "../Layout/Layout";
 import type { ReactElement, ReactNode } from "react";
 import type { NextPage } from "next";
 import type { AppProps } from "next/app";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/inter/700.css";
+import "@fontsource/space-grotesk/500.css";
+import "@fontsource/space-grotesk/700.css";
 import "../styles/button.css";
 import "../styles/container.css";
-import { Analytics } from "@vercel/analytics/react"
-import { SpeedInsights } from "@vercel/speed-insights/next"
+import "../styles/blog.css";
+import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 export type NextPageWithLayout<P = {}, IP = P> = NextPage<P, IP> & {
   getLayout?: (page: ReactElement) => ReactNode;
@@ -26,7 +33,7 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
         <ColorModeScript initialColorMode={theme.config.initialColorMode} />
         <ThemeProvider>
           <ChakraProvider theme={theme}>
-            <Analytics/>
+            <Analytics />
             <SpeedInsights />
             <Layout>
               <Component {...pageProps} />
@@ -36,11 +43,13 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
       </>
     );
   } else
-    return getLayout(
-      <ThemeProvider>
-        <ChakraProvider theme={theme}>
-          <Component {...pageProps} />
-        </ChakraProvider>
-      </ThemeProvider>
+    return (
+      getLayout(
+        <ThemeProvider>
+          <ChakraProvider theme={theme}>
+            <Component {...pageProps} />
+          </ChakraProvider>
+        </ThemeProvider>
+      )
     );
 }

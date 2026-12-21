@@ -41,11 +41,11 @@ const Services:React.FC = () => {
     sidebarColor,
     footerBgImage,
   } = useTheme();
-  const [servicesSubtitle, setServicesSubtitle] = React.useState("I specialize in the MERN stack, excelling in MongoDB, Express.js, React.js, and Node.js for robust web apps. Next.js ensures top-notch user experiences. Flask is my go-to for APIs and Machine Learning related Websites. I use Neo4j, a graph database for complex relationships while Sanity is my choice for CMS. This skill set enables me to tackle diverse web development challenges with innovation.");
+  const [servicesSubtitle, setServicesSubtitle] = React.useState("I build for the web with the MERN stack — MongoDB, Express, React and Node — with Next.js when I want the UX to feel instant. Flask is my pick for APIs and machine-learning-backed features, and I've shipped production sites on Sanity as a headless CMS. Lately I'm deep in TypeScript, system design and writing about what I learn.");
 
   React.useEffect(() => {
     client.fetch(`*[_type == \"siteContent\"][0]{servicesSubtitle}`).then((data) => {
-      setServicesSubtitle(data?.servicesSubtitle || "I specialize in the MERN stack, excelling in MongoDB, Express.js, React.js, and Node.js for robust web apps. Next.js ensures top-notch user experiences. Flask is my go-to for APIs and Machine Learning related Websites. I use Neo4j, a graph database for complex relationships while Sanity is my choice for CMS. This skill set enables me to tackle diverse web development challenges with innovation.");
+      setServicesSubtitle(data?.servicesSubtitle || "I build for the web with the MERN stack — MongoDB, Express, React and Node — with Next.js when I want the UX to feel instant. Flask is my pick for APIs and machine-learning-backed features, and I've shipped production sites on Sanity as a headless CMS. Lately I'm deep in TypeScript, system design and writing about what I learn.");
     });
   }, []);
   return (

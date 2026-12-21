@@ -2,23 +2,30 @@
   "name": "portfolio",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "post": "node ../scripts/new-post.mjs"
   },
   "dependencies": {
     "@chakra-ui/react": "^2.8.1",
     "@dotlottie/react-player": "^1.6.3",
     "@emotion/react": "^11.11.1",
     "@emotion/styled": "^11.11.0",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/space-grotesk": "^5.3.1",
     "@portabletext/react": "^3.0.11",
     "@sanity/client": "^6.7.0",
     "@sanity/image-url": "^1.0.2",
     "@vercel/analytics": "^1.2.2",
     "@vercel/speed-insights": "^1.0.10",
     "framer-motion": "^10.16.4",
+    "gray-matter": "^4.0.3",
     "lit": "^2.8.0",
     "next": "13.5.6",
     "react": "^18",
@@ -28,6 +35,8 @@
     "react-rainfall": "^0.1.533",
     "react-snowfall": "^1.2.1",
     "react-type-animation": "^3.2.0",
+    "remark": "^15.0.1",
+    "remark-html": "^16.0.1",
     "sass": "^1.69.4",
     "swiper": "^10.3.1"
   },

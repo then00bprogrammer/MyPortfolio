@@ -20,6 +20,7 @@ import client from "@/client";
 import { PortableTextComponents } from "@portabletext/react";
 import OutlineButton from "@/utils/OutlineButton";
 import { useTheme } from "@/ThemeContext";
+import { profile } from "@/data/profile";
 
 const customComponent: PortableTextComponents = {
   marks: {
@@ -90,7 +91,7 @@ const Banner: React.FC = () => {
         );
         setAboutData({
           heading: res.heading || "ABOUT ME",
-          subheading: res.subheading || "I'm a pre-final year student at IIITL.",
+          subheading: res.subheading || "Software developer, writer, and perpetual student of the craft.",
           about: res.about || [],
           lottieSrc: res.lottieSrc || "puzzles",
         });
@@ -147,7 +148,7 @@ const Banner: React.FC = () => {
             <SolidButton>Contact Me</SolidButton>
           </Link>
           <a
-            href="https://drive.google.com/file/d/1Qh2ncrzAanj-v0wsHkjgF-V4r6kP-uSb/view?usp=drive_link"
+            href={profile.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="My Resume"

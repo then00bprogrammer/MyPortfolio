@@ -12,6 +12,7 @@ import React, { useState } from "react";
 import { AiOutlineFundProjectionScreen } from "react-icons/ai";
 import { IoHome, IoPersonSharp } from "react-icons/io5";
 import { LuContact } from "react-icons/lu";
+import { FaRegNewspaper } from "react-icons/fa6";
 import { RiMenu3Fill } from "react-icons/ri";
 import { ImCross } from "react-icons/im";
 import { motion } from "framer-motion";
@@ -63,9 +64,11 @@ const PhoneMenu:React.FC = () => {
         <MenuList bg={useColorModeValue("gray.200", "#0F0E0E")}>
           <PhoneMenuItem text='Home' link='/' icon={IoHome}/>
           <PhoneDivider/>
-          <PhoneMenuItem text='Services' link='#' icon={IoPersonSharp}/>
+          <PhoneMenuItem text='Services' link='/#services' icon={IoPersonSharp}/>
           <PhoneDivider/>
           <PhoneMenuItem text='Projects' link='/projects' icon={AiOutlineFundProjectionScreen}/>
+          <PhoneDivider/>
+          <PhoneMenuItem text='Blog' link='/blog' icon={FaRegNewspaper}/>
           <PhoneDivider/>
           <PhoneMenuItem text='About' link='/about' icon={IoPersonSharp}/>
           <PhoneDivider/>

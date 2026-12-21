@@ -12,7 +12,7 @@ import {
 import { IoHome, IoPersonSharp } from "react-icons/io5";
 import { AiOutlineFundProjectionScreen } from "react-icons/ai";
 import { LuContact } from "react-icons/lu";
-import { BsFillMoonFill, BsFillSunFill } from "react-icons/bs";
+import { FaRegNewspaper } from "react-icons/fa6";
 import { TbChristmasTree } from "react-icons/tb";
 
 import PhoneMenu from "./PhoneMenu";
@@ -22,7 +22,6 @@ import { useTheme } from "@/ThemeContext";
 
 const Navbar: React.FC = () => {
   const { colorMode, setColorMode } = useColorMode();
-  const { toggleColorMode } = useColorMode();
   const { isThemeOn, navbarColor, toggleTheme } = useTheme();
 
   return (
@@ -35,7 +34,13 @@ const Navbar: React.FC = () => {
       justifyContent="space-between"
       alignItems="center"
       padding="5svh 7.5vw"
-      bg={useColorModeValue("white", "black")}
+      sx={{
+        backdropFilter: "blur(14px)",
+        WebkitBackdropFilter: "blur(14px)",
+      }}
+      bg={useColorModeValue("rgba(255,255,255,0.75)", "rgba(0,0,0,0.55)")}
+      borderBottom="1px solid"
+      borderBottomColor={useColorModeValue("gray.100", "whiteAlpha.50")}
       color={useColorModeValue("black", navbarColor)}
     >
       <Link href="/">
@@ -44,7 +49,13 @@ const Navbar: React.FC = () => {
             <CustomLottiePlayer src="santa" />
           </Box>
         ) : (
-          <Text fontSize="4xl" fontWeight="extrabold">
+          <Text
+            fontSize="4xl"
+            fontWeight="extrabold"
+            bgGradient="linear(to right, #9F7AEA, #63B3ED)"
+            bgClip="text"
+            sx={{ WebkitTextFillColor: "transparent" }}
+          >
             Nr.
           </Text>
         )}
@@ -63,18 +74,10 @@ const Navbar: React.FC = () => {
             link="/projects"
             icon={AiOutlineFundProjectionScreen}
           />
+          <NavItem text="Blog" link="/blog" icon={FaRegNewspaper} />
           <NavItem text="About" link="/about" icon={IoPersonSharp} />
           <NavItem text="Contact" link="/contact" icon={LuContact} />
         </HStack>
-        {/* <Icon
-          cursor="pointer"
-          boxSize="7"
-          as={useColorModeValue(BsFillMoonFill, BsFillSunFill)}
-          onClick={() => {
-            toggleColorMode();
-            if (isThemeOn) toggleTheme();
-          }}
-        ></Icon> */}
         <Icon
           cursor="pointer"
           boxSize="9"
